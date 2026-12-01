@@ -16,3 +16,8 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 生成的仓库与自测工件（由 scripts/selftest.sh / cmd/genrepo 重新生成）
+data/
+bin/
+*.test

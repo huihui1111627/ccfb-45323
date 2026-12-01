@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测绘院 · 软件包依赖求解器</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">🧭</span>
+    <div>
+      <div class="brand-title">测绘院软件包依赖求解器</div>
+      <div class="brand-sub">Go 约束求解 · 版本范围 / 冲突声明 / 能力提供 / 特性门控 / 锁定 / 前后对比</div>
+    </div>
+  </div>
+  <div class="repo-picker">
+    <label for="repoSelect">仓库快照</label>
+    <select id="repoSelect" title="选择仓库元数据快照"></select>
+    <span id="repoStats" class="repo-stats"></span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="solve">① 求解工作台</button>
+  <button class="tab-btn" data-tab="browse">② 仓库浏览</button>
+  <button class="tab-btn" data-tab="diff">③ 版本对比</button>
+  <button class="tab-btn" data-tab="selftest">④ 自测报告</button>
+</nav>
+
+<main>
+  <!-- ============ 求解工作台 ============ -->
+  <section id="tab-solve" class="tab-panel active">
+    <div class="work-layout">
+      <aside class="panel control-panel">
+        <div class="panel-head">
+          <h2>安装请求</h2>
+          <select id="exampleSelect" class="example-select" title="载入内置示例">
+            <option value="">载入示例…</option>
+          </select>
+        </div>
+        <div id="solveEditor"></div>
+        <div class="action-row">
+          <button id="solveBtn" class="btn primary big">🔍 求解</button>
+          <button id="resetBtn" class="btn ghost">重置</button>
+        </div>
+        <div id="solveError" class="inline-error" hidden></div>
+        <div class="hint">
+          规则：每个包只装一个版本；所有版本范围、冲突声明、锁定都会被满足；
+          相同仓库与请求每次结果一致。求解为完备回溯，无解即确实无解。
+        </div>
+      </aside>
+
+      <section class="panel result-panel">
+        <div id="resultEmpty" class="empty-state">
+          <div class="empty-icon">📦</div>
+          <p>在左侧选择要安装的工具包、版本要求、功能特性与锁定版本，然后点击「求解」。</p>
+          <p class="muted">结果将展示兼容版本组合、依赖关系图、求解尝试/退回次数；失败时给出逐条冲突原因。</p>
+        </div>
+        <div id="resultBody" hidden></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ 仓库浏览 ============ -->
+  <section id="tab-browse" class="tab-panel">
+    <div class="browse-layout">
+      <aside class="panel browse-list-panel">
+        <div class="panel-head"><h2>包列表</h2></div>
+        <div class="search-box">
+          <input id="browseSearch" type="search" placeholder="搜索包名 / 中文名，如 cs-cass、投影…" autocomplete="off">
+        </div>
+        <div id="browseList" class="browse-list"></div>
+      </aside>
+      <section class="panel browse-detail-panel" id="browseDetail">
+        <div class="empty-state"><div class="empty-icon">🗂️</div><p>从左侧选择一个包，查看它的每个版本分别依赖了谁、声明了哪些冲突、提供了什么能力。</p></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ 版本对比 ============ -->
+  <section id="tab-diff" class="tab-panel">
+    <div class="diff-layout">
+      <aside class="panel control-panel">
+        <div class="panel-head"><h2>对比同一请求</h2></div>
+        <div class="diff-snap-row">
+          <label>旧快照 <select id="diffOld"></select></label>
+          <label>新快照 <select id="diffNew"></select></label>
+        </div>
+        <div id="diffEditor"></div>
+        <div class="action-row">
+          <button id="diffBtn" class="btn primary big">📊 对比两次求解结果</button>
+        </div>
+        <div id="diffError" class="inline-error" hidden></div>
+        <div class="hint">仓库元数据更新（发新版本、改依赖范围、新增冲突）后，对比同一请求在前后两份仓库上的求解结果差异。</div>
+      </aside>
+      <section class="panel result-panel">
+        <div id="diffEmpty" class="empty-state">
+          <div class="empty-icon">🔄</div>
+          <p>选择旧 / 新仓库快照并构造请求，点击对比，查看新增、移除、版本变更与状态翻转。</p>
+        </div>
+        <div id="diffBody" hidden></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ 自测报告 ============ -->
+  <section id="tab-selftest" class="tab-panel">
+    <div class="panel">
+      <div class="panel-head"><h2>固定种子大规模自测与独立检查报告</h2>
+        <button id="refreshSelfTest" class="btn ghost">刷新</button>
+      </div>
+      <div id="selftestBody"><div class="empty-state"><div class="empty-icon">🧪</div><p>加载中…</p></div></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
